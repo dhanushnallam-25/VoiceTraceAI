@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "VoiceTrace AI",
+  "version": "0.2.0",
+  "description": "Live translation of the call in this tab, through your local VoiceTrace AI backend.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "https://meet.google.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "VoiceTrace AI",
+    "default_popup": "popup.html"
+  }
+}

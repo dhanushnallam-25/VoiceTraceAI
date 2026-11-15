@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Audio that must never be committed (debug captures, personal recordings)
+debug_audio/
+tests/fixtures/audio/local/
+
+# Smoke-test reports
+reports/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Synthesised speech from scripts/timbre_smoke.py
+tts_output/

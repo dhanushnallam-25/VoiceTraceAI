@@ -1,0 +1,9 @@
+{
+  "name": "voicetrace-ai-extension",
+  "private": true,
+  "type": "module",
+  "description": "Marks the extension's .js files as ES modules for Node, which runs the unit tests in tests/extension/. Chrome ignores this file.",
+  "scripts": {
+    "test": "node --test \"../tests/extension/*.test.js\""
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>VoiceTrace AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1>VoiceTrace AI</h1>
+      </div>
+      <span id="status-badge" class="badge" data-status="disconnected" role="status">Disconnected</span>
+    </header>
+
+    <!-- First run: nothing else is usable until this is accepted. -->
+    <section id="consent" class="card" hidden>
+      <h2>Before you start</h2>
+      <p>When translation is on, VoiceTrace AI processes the audio of the tab you start it on:</p>
+      <ul>
+        <li><strong>Tab audio</strong> (everyone you can hear in the call) is sent through the backend on this computer to <strong>Gnani AI</strong> for speech-to-text, and translated text is sent to Gnani AI to be spoken.</li>
+        <li><strong>Transcript text</strong> is sent to <strong>Groq</strong> for translation.</li>
+        <li>Nothing is recorded or saved by VoiceTrace AI, and nothing is sent back into the call.</li>
+      </ul>
+      <p>Make sure the people in the call are aware and that you are allowed to process the call this way.</p>
+      <label class="check">
+        <input type="checkbox" id="consent-check" />
+        <span>I understand and agree</span>
+      </label>
+      <button id="consent-accept" class="primary" disabled>Continue</button>
+    </section>
+
+    <main id="controls" hidden>
+      <section class="card">
+        <button id="toggle" class="primary big">Start translation</button>
+        <p id="tab-line" class="muted"></p>
+        <p id="detail" class="detail" hidden></p>
+      </section>
+
+      <section class="card">
+        <label for="target-lang">Translate into</label>
+        <select id="target-lang"></select>
+
+        <label for="audio-mode">Original call audio</label>
+        <select id="audio-mode">
+          <option value="passthrough">Keep at full volume</option>
+          <option value="duck">Lower while the translation is speaking</option>
+          <option value="mute">Mute (hear only the translation)</option>
+        </select>
+        <p id="audio-mode-note" class="muted small"></p>
+
+        <label for="volume">Translated voice volume <span id="volume-value" class="muted"></span></label>
+        <input id="volume" type="range" min="0" max="100" step="5" />
+        <label class="check">
+          <input type="checkbox" id="mute-translation" />
+          <span>Subtitles only (mute the translated voice)</span>
+        </label>
+      </section>
+
+      <section class="card" id="live" hidden>
+        <div class="meter" aria-label="Input level"><div id="level"></div></div>
+        <dl class="stats">
+          <div><dt>Audio sent</dt><dd id="stat-frames">0 s</dd></div>
+          <div><dt>Backend ping</dt><dd id="stat-ping">–</dd></div>
+          <div><dt>Subtitles</dt><dd id="stat-subs">0</dd></div>
+          <div><dt>Translated voice</dt><dd id="stat-audio">idle</dd></div>
+        </dl>
+        <p id="pipeline-note" class="muted small"></p>
+        <div id="last" hidden>
+          <p class="sub original"><span id="last-lang" class="tag"></span><span id="last-original"></span></p>
+          <p class="sub translated" id="last-translation"></p>
+        </div>
+      </section>
+
+      <details class="card" id="history">
+        <summary>History (<span id="history-count">0</span>)</summary>
+        <p id="history-empty" class="muted small">Translated sentences from this browser session appear here. They are kept in memory only and are gone when Chrome closes.</p>
+        <ul id="history-list"></ul>
+        <button id="history-clear" class="secondary" hidden>Clear history</button>
+      </details>
+
+      <details class="card">
+        <summary>Connection</summary>
+        <label for="backend-url">Backend URL</label>
+        <input id="backend-url" type="text" spellcheck="false" autocomplete="off" />
+        <label for="token">Client token</label>
+        <input id="token" type="password" spellcheck="false" autocomplete="off" placeholder="from: python -m scripts.generate_client_token --show" />
+        <p class="muted small">The token only unlocks the backend on this computer. It is not a Gnani or Groq key — those stay in the backend's .env file.</p>
+        <p id="settings-error" class="detail" hidden></p>
+      </details>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
